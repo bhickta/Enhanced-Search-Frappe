@@ -1,1 +1,2 @@
 Enhanced Search Frappe
+Meilisearch

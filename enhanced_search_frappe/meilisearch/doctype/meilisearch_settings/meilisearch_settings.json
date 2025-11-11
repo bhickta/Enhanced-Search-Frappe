@@ -1,0 +1,68 @@
+{
+ "actions": [],
+ "creation": "2024-01-01 10:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "meili_host_url",
+  "meili_master_key",
+  "cb_connection",
+  "check_connection",
+  "connection_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "meili_host_url",
+   "fieldtype": "Data",
+   "label": "Meilisearch Host URL",
+   "reqd": 1
+  },
+  {
+   "fieldname": "meili_master_key",
+   "fieldtype": "Password",
+   "in_list_view": 1,
+   "label": "Meilisearch Master Key",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_connection",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "check_connection",
+   "fieldtype": "Button",
+   "label": "Check Connection"
+  },
+  {
+   "fieldname": "connection_status",
+   "fieldtype": "Small Text",
+   "label": "Connection Status",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-11-11 19:49:24.328459",
+ "modified_by": "Administrator",
+ "module": "Meilisearch",
+ "name": "Meilisearch Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

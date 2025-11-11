@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "creation": "2024-01-01 10:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "doctype_to_index",
+  "primary_key",
+  "sb_fields",
+  "index_fields",
+  "sb_settings",
+  "filterable_attributes",
+  "sortable_attributes"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "doctype_to_index",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "DocType to Index",
+   "options": "DocType",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "name",
+   "fieldname": "primary_key",
+   "fieldtype": "Data",
+   "label": "Primary Key",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_fields",
+   "fieldtype": "Section Break",
+   "label": "Index Fields"
+  },
+  {
+   "fieldname": "index_fields",
+   "fieldtype": "Table",
+   "label": "Index Fields",
+   "options": "Meilisearch Index Field",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_settings",
+   "fieldtype": "Section Break",
+   "label": "Meilisearch Settings"
+  },
+  {
+   "description": "Comma-separated: e.g., brand, item_group",
+   "fieldname": "filterable_attributes",
+   "fieldtype": "Small Text",
+   "label": "Filterable Attributes"
+  },
+  {
+   "description": "Comma-separated: e.g., name, modified",
+   "fieldname": "sortable_attributes",
+   "fieldtype": "Small Text",
+   "label": "Sortable Attributes"
+  }
+ ],
+ "grid_page_length": 50,
+ "links": [],
+ "modified": "2025-11-11 20:00:43.853742",
+ "modified_by": "Administrator",
+ "module": "Meilisearch",
+ "name": "Meilisearch Index",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "doctype_to_index",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "doctype_to_index",
+ "track_changes": 1
+}
