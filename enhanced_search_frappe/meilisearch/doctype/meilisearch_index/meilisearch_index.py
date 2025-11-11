@@ -1,6 +1,7 @@
 import frappe
 from frappe.model.document import Document
 from enhanced_search_frappe.api.events import get_meili_client, serialize_document
+from frappe.utils import slug
 
 class MeilisearchIndex(Document):
     
@@ -11,7 +12,8 @@ class MeilisearchIndex(Document):
             return frappe.throw("Meilisearch server not configured.")
 
         try:
-            index = client.index(self.doctype_to_index)
+            index_uid = slug(self.doctype_to_index)
+            index = client.index(index_uid)
             
             settings = {}
             if self.filterable_attributes:
@@ -44,7 +46,8 @@ class MeilisearchIndex(Document):
             return frappe.throw("Meilisearch server not configured.")
         
         try:
-            index = client.index(self.doctype_to_index)
+            index_uid = slug(self.doctype_to_index)
+            index = client.index(index_uid)
             task = index.delete_all_documents()
             frappe.msgprint(f"Clear all documents job enqueued. Task ID: {task.task_uid}")
         
@@ -60,7 +63,8 @@ def queue_reindex(config_name, doctype):
         return
 
     try:
-        index = client.index(doctype)
+        index_uid = slug(doctype)
+        index = client.index(index_uid)
 
         fieldnames = [field.field_name for field in config.index_fields]
         
